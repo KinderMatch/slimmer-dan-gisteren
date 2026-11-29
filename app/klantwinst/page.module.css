@@ -147,3 +147,16 @@
 .bookingCopy .bookingCta{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:52px;padding:14px 24px;border-radius:8px;background:var(--kw-blue);color:#fff;text-decoration:none;font-weight:700}
 .bookingCopy .bookingCta:focus-visible{outline:3px solid var(--kw-navy);outline-offset:4px}
 @media(max-width:740px){.bookingCopy .bookingCta{width:100%}}
+
+/* Hand-drawn visual language shared with the Klantwinst ads. */
+.drawing{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+.drawing[data-draw="play"] path{animation:kwDraw .75s ease-out both}
+@keyframes kwDraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.journey .stepIcon{width:76px;height:72px;border:0;border-radius:0;color:#e8f4ff;margin-top:-5px}
+.journey li{gap:20px;padding:20px 0}
+.journey li:not(:last-child):after{top:auto;bottom:-4px;left:35px;width:8px;height:8px;border-right:1.5px solid #9dcbff;border-bottom:1.5px solid #9dcbff;background:none;transform:rotate(45deg)}
+.checkVisual{display:flex;align-items:center;justify-content:space-between;min-height:100px;margin-bottom:18px;color:var(--kw-blue)}
+.checkVisual .drawing{width:110px;height:100px}
+.checkVisual .number{margin:0;align-self:flex-start;padding-top:10px}
+@media(max-width:740px){.journey .stepIcon{width:64px;height:62px}.journey li{gap:14px}.journey li:not(:last-child):after{left:29px}.checkVisual{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.drawing[data-draw="play"] path{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}

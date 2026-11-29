@@ -1,3 +1,4 @@
+import { CheckDrawing } from "./check-drawing";
 import type { Metadata } from "next";
 import { CaseCard } from "./case-card";
 import { KlantwinstForm } from "./request-form";
@@ -55,9 +56,9 @@ export default function KlantwinstPage() {
         <div className={styles.journey} aria-label="Wat wij bespreken tijdens de gratis Klantwinst-check">
           <div className={styles.journeyTop}><span>DIT BESPREKEN WIJ MET JE</span><span aria-hidden="true">↗</span></div>
           <ol>
-            <li><span className={styles.stepIcon} aria-hidden="true">01</span><div><strong>Je advertentie</strong><p>Sluit je boodschap aan op de klant die je zoekt?</p></div></li>
-            <li><span className={styles.stepIcon} aria-hidden="true">02</span><div><strong>De route naar contact</strong><p>Waar helpt je pagina of formulier, en waar haakt iemand af?</p></div></li>
-            <li><span className={styles.stepIcon} aria-hidden="true">03</span><div><strong>De kwaliteit van aanvragen</strong><p>Hoe herken je of iemand bij jouw aanbod past?</p></div></li>
+            <li><span className={styles.stepIcon}><CheckDrawing kind="advertentie" delay={0.0} /></span><div><strong>Je advertentie</strong><p>Sluit je boodschap aan op de klant die je zoekt?</p></div></li>
+            <li><span className={styles.stepIcon}><CheckDrawing kind="contact" delay={0.2} /></span><div><strong>De route naar contact</strong><p>Waar helpt je pagina of formulier, en waar haakt iemand af?</p></div></li>
+            <li><span className={styles.stepIcon}><CheckDrawing kind="aanvragen" delay={0.4} /></span><div><strong>De kwaliteit van aanvragen</strong><p>Hoe herken je of iemand bij jouw aanbod past?</p></div></li>
           </ol>
           <div className={styles.journeyBottom}><span className={styles.smallMark} aria-hidden="true">↗</span><p>Je neemt mee:<br /><strong>Inzicht en concrete vervolgstappen.</strong></p></div>
         </div>
@@ -71,7 +72,7 @@ export default function KlantwinstPage() {
 
       <section className={styles.section} id="aanpak" aria-labelledby="checks-title">
         <div className={styles.sectionHeading}><p className={styles.eyebrow}>DE GRATIS KLANTWINST-CHECK</p><h2 id="checks-title">Drie vragen.<br />Een concrete verbeterrichting.</h2><p>Je krijgt een analysegesprek over jouw situatie. Wij bespreken wat opvalt, wat prioriteit heeft en wat wij nog niet kunnen vaststellen.</p></div>
-        <div className={styles.checkGrid}>{checks.map(check => <article className={styles.check} key={check.n}><span className={styles.number}>{check.n}</span><h3>{check.title}</h3><p>{check.body}</p></article>)}</div>
+        <div className={styles.checkGrid}>{checks.map(check => <article className={styles.check} key={check.n}><div className={styles.checkVisual}><CheckDrawing kind={check.n === "01" ? "advertentie" : check.n === "02" ? "contact" : "aanvragen"} /><span className={styles.number}>{check.n}</span></div><h3>{check.title}</h3><p>{check.body}</p></article>)}</div>
         <div className={styles.note}><span aria-hidden="true">↳</span><p><strong>Al aan het adverteren?</strong> Waar nodig vragen wij na je aanvraag toegang tot je advertentieaccount. Zonder toegang beoordelen wij je openbare website; wij doen dan geen uitspraken over interne campagnegegevens.</p></div>
       </section>
 
