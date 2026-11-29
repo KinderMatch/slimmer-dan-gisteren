@@ -244,9 +244,9 @@ export default function KlantwinstPage() {
       <section className={styles.process} id="werkwijze" aria-labelledby="process-title">
         <div className={styles.sectionHeading}><p className={styles.eyebrow}>ZO WERKT HET</p><h2 id="process-title">Van aanvraag naar<br />een helder advies.</h2></div>
         <ol className={styles.processList}>
-          <li><span>01</span><div><h3>Vertel waar je op wilt focussen</h3><p>Deel je website, het product of de dienst en het doel. Meer hebben wij voor de eerste stap niet nodig.</p></div></li>
-          <li><span>02</span><div><h3>Wij bereiden je analyse voor</h3><p>Je krijgt binnen twee werkdagen een persoonlijke reactie; wij streven naar één werkdag. Na je aanvraag kun je direct een datum en tijd kiezen in Calendly. Wij regelen eventuele aanvullende informatie.</p></div></li>
-          <li><span>03</span><div><h3>Wij bespreken de bevindingen</h3><p>In maximaal twintig minuten bespreken wij de belangrijkste knelpunten en welke verbeteringen prioriteit hebben. Zo weet je waar je als eerste mee aan de slag kunt.</p></div></li>
+          <li><span className={styles.processDrawing}><CheckDrawing kind="aanbod" /></span><div><h3>Vertel waar je op wilt focussen</h3><p>Deel je website, het product of de dienst en het doel. Meer hebben wij voor de eerste stap niet nodig.</p></div></li>
+          <li><span className={styles.processDrawing}><CheckDrawing kind="analyse" /></span><div><h3>Wij bereiden je analyse voor</h3><p>Je krijgt binnen twee werkdagen een persoonlijke reactie; wij streven naar één werkdag. Na je aanvraag kun je direct een datum en tijd kiezen in Calendly. Wij regelen eventuele aanvullende informatie.</p></div></li>
+          <li><span className={styles.processDrawing}><CheckDrawing kind="advies" /></span><div><h3>Wij bespreken de bevindingen</h3><p>In maximaal twintig minuten bespreken wij de belangrijkste knelpunten en welke verbeteringen prioriteit hebben. Zo weet je waar je als eerste mee aan de slag kunt.</p></div></li>
         </ol>
       </section>
 

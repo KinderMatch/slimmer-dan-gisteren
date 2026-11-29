@@ -160,3 +160,9 @@
 .checkVisual .number{margin:0;align-self:flex-start;padding-top:10px}
 @media(max-width:740px){.journey .stepIcon{width:64px;height:62px}.journey li{gap:14px}.journey li:not(:last-child):after{left:29px}.checkVisual{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){.drawing[data-draw="play"] path{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
+
+/* Matching draw-in illustrations for the three steps of the check. */
+.processList .processDrawing{display:block;flex:0 0 76px;width:76px;height:70px;color:var(--kw-blue)}
+.processList .processDrawing .drawing{width:76px;height:70px}
+.processList>li>div{min-width:0}
+@media(max-width:740px){.processList li{gap:16px}.processList .processDrawing{flex-basis:60px;width:60px;height:56px}.processList .processDrawing .drawing{width:60px;height:56px}}

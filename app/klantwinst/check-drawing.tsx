@@ -3,9 +3,29 @@
 import { useEffect, useRef } from "react";
 import styles from "./page.module.css";
 
-type Drawing = "advertentie" | "contact" | "aanvragen";
+type Drawing = "advertentie" | "contact" | "aanvragen" | "aanbod" | "analyse" | "advies";
 
 const drawings: Record<Drawing, string[]> = {
+  aanbod: [
+    "M32 19 L24 20 Q20 21 20 27 L21 80 Q21 84 27 84 L75 83 Q80 83 80 77 L79 26 Q79 20 73 20 L65 20",
+    "M39 16 Q39 11 47 12 L55 12 Q61 12 61 17 L65 17 L65 26 L35 26 L35 17Z",
+    "M31 40 L35 44 L42 35 M49 40 L68 40 M31 55 L35 59 L42 50 M49 55 L68 55 M31 70 L35 74 L42 65 M49 70 L62 70",
+    "M85 34 L89 29 L96 36 L91 41 M89 29 L67 59 L65 69 L74 65 L96 36 M68 59 L75 65",
+    "M26 91 Q48 88 77 90",
+  ],
+  analyse: [
+    "M19 17 Q41 15 63 17 L74 28 L74 77 Q74 82 69 82 L23 82 Q18 82 18 76Z M63 17 L62 29 L74 28",
+    "M29 33 L51 33 M29 43 L47 43 M29 53 L39 53 M29 63 L40 63",
+    "M80 52 a17 17 0 1 1 -34 0 a17 17 0 1 1 34 0",
+    "M75 65 L90 81 Q94 84 97 80 Q99 77 95 74 L81 61 M54 53 L61 59 L73 46",
+    "M84 25 L89 19 M91 36 L99 34 M26 91 Q49 88 77 90",
+  ],
+  advies: [
+    "M18 20 Q50 17 84 20 Q89 20 89 26 L88 59 Q88 65 82 65 L48 65 L34 77 L35 65 L21 65 Q15 65 15 59 L15 27 Q15 21 18 20Z",
+    "M29 35 L34 40 L42 30 M50 35 L73 35 M29 50 L34 55 L42 45 M50 50 L68 50",
+    "M61 81 L84 81 M78 74 L85 81 L78 88",
+    "M91 19 L96 13 M96 30 L103 28 M23 89 Q36 87 48 88",
+  ],
   advertentie: [
     "M19 45 Q42 42 66 23 Q70 42 72 62 Q44 52 20 57 Q14 52 19 45Z",
     "M66 23 C77 21 86 62 74 65 C65 66 58 27 66 23Z",
