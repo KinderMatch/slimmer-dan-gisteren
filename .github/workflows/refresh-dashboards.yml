@@ -99,7 +99,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Read-only Google identity for the four approved private source files
+      - name: Read-only Google identity for the six approved private source files
         id: google
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
@@ -109,7 +109,7 @@ jobs:
           access_token_scopes: 'https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/spreadsheets.readonly'
           create_credentials_file: false
           export_environment_variables: false
-      - name: Validate complete sources and publish only two encrypted bundles
+      - name: Validate complete sources and publish only three encrypted bundles
         id: refresh
         env:
           SDG_GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}

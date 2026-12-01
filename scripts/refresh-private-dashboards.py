@@ -17,7 +17,7 @@ import urllib.request
 import zipfile
 from zoneinfo import ZoneInfo
 
-SLUGS = ("mkb-advies", "kozijnrubbers")
+SLUGS = ("mkb-advies", "kozijnrubbers", "paul-seuntjens")
 REPO = "KinderMatch/slimmer-dan-gisteren"
 LIMIT = 32 * 1024 * 1024
 
@@ -91,7 +91,7 @@ def assert_only_approved_sources_visible(config, token):
         page = result.get("nextPageToken")
         if not page:
             if visible != expected:
-                raise ValueError("Background identity cannot see exactly the four approved sources")
+                raise ValueError("Background identity cannot see exactly the approved sources")
             return
     raise ValueError("Background identity visibility could not be completely verified")
 
