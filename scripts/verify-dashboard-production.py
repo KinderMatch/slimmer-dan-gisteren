@@ -12,7 +12,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-CLIENTS = ("mkb-advies", "kozijnrubbers")
+CLIENTS = ("mkb-advies", "kozijnrubbers", "paul-seuntjens")
 ORIGIN = "https://slimmerdangisteren.nl"
 
 
@@ -90,7 +90,7 @@ def verify(root, attempts=18, interval=10):
             if summary:
                 with open(summary, "a", encoding="utf-8") as file:
                     file.write("## Customer dashboard production verification\n\n")
-                    file.write("Both complete encrypted files match this deployment.\n\n")
+                    file.write("All complete encrypted files match this deployment.\n\n")
                     file.write("| Client | Bytes | SHA-256 |\n|---|---:|---|\n")
                     for c in CLIENTS:
                         row = checked[c]
