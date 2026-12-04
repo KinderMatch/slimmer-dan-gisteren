@@ -15,6 +15,8 @@ on:
   schedule:
     - cron: '0,17,37 6 * * *'
     - cron: '0,17,37 7 * * *'
+    # Catch up later if GitHub misses or delays the morning events.
+    - cron: '17 8-20 * * *'
 
 permissions: {}
 
@@ -26,6 +28,7 @@ jobs:
   clock:
     if: github.event_name == 'workflow_dispatch' || vars.SDG_DASHBOARD_REFRESH_ENABLED == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     permissions: {}
     outputs:
       run: ${{ steps.clock.outputs.run }}
@@ -36,11 +39,16 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           python3 - <<'PY'
-          import datetime, json, os, urllib.request
+          import datetime, json, os, time, urllib.request
           from zoneinfo import ZoneInfo
           now = datetime.datetime.now(ZoneInfo('Europe/Amsterdam'))
-          utc_hour = 8 - int(now.utcoffset().total_seconds() // 3600)
-          expected_schedule = f'0,17,37 {utc_hour} * * *'
+          # Either morning UTC slot may arrive first. Hold a 07:xx local
+          # event until 08:00 instead of discarding the only delivered event.
+          if os.environ['EVENT_NAME'] == 'schedule' and now.hour == 7:
+              target = now.replace(hour=8, minute=0, second=0, microsecond=0)
+              while now < target:
+                  time.sleep(min(30, (target - now).total_seconds()))
+                  now = datetime.datetime.now(ZoneInfo('Europe/Amsterdam'))
           schedule = os.environ.get('EVENT_SCHEDULE', '')
           repo = 'KinderMatch/slimmer-dan-gisteren'
 
@@ -53,7 +61,7 @@ jobs:
 
           def verified_today():
               try:
-                  runs = public_json('/actions/runs?status=completed&per_page=20')['workflow_runs']
+                  runs = public_json('/actions/runs?status=completed&per_page=100')['workflow_runs']
                   for prior in runs:
                       if str(prior['id']) == os.environ.get('GITHUB_RUN_ID'):
                           continue
@@ -75,9 +83,11 @@ jobs:
 
           run = os.environ['EVENT_NAME'] == 'workflow_dispatch' or (
               os.environ['EVENT_NAME'] == 'schedule' and
-              schedule == expected_schedule and
+              now.hour >= 8 and
               not verified_today()
           )
+          print(json.dumps({'localTime': now.isoformat(), 'eventSchedule': schedule,
+                            'refreshRequested': run}))
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write('run=' + str(run).lower() + '\n')
           PY
